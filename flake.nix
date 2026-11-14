@@ -59,7 +59,6 @@
           "tradingview"
           "ghostty"
           "db-browser-for-sqlite"
-          "grandperspective" # remplace baobab (GNOME), qui ne compile plus sur macOS
           # Installées en cask plutôt que via Nix : chemin fixe dans /Applications,
           # donc l'icône du Dock ne casse plus à chaque mise à jour.
           "obsidian"
