@@ -44,7 +44,6 @@
           "mas"
           "rustup" # keg-only, ajouté au PATH plus bas
           "llvm"
-          "htop"
           "bat"
           "fastfetch"
           "uv" # remplace pipx : `uv tool install <outil>`
@@ -53,16 +52,15 @@
         casks = [
           "the-unarchiver"
           "raycast"
-          "linearmouse"
           "legcord"
           "maccy"
           "tradingview"
           "ghostty"
           "db-browser-for-sqlite"
+          "anki"
           # Installées en cask plutôt que via Nix : chemin fixe dans /Applications,
           # donc l'icône du Dock ne casse plus à chaque mise à jour.
           "obsidian"
-          "spotify"
         ];
         onActivation.autoUpdate = true;
         onActivation.upgrade = true;
