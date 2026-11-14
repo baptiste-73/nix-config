@@ -36,16 +36,14 @@
         [
           pkgs.neovim
           pkgs.mkalias
-          pkgs.obsidian
           pkgs.git
-          pkgs.spotify
           pkgs.ollama
           pkgs.iosevka
           pkgs.hackgen-font
           pkgs.fzf
           pkgs.fd
           pkgs.ripgrep
-          pkgs.python314
+          # python vient de Homebrew (voir brews ci-dessous) pour que pip soit utilisable
           pkgs.go
           pkgs.yarn
           pkgs.iina
@@ -53,10 +51,8 @@
           pkgs.baobab
           pkgs.pkgconf
           pkgs.pkg-config
-	  pkgs.mongosh
 	  pkgs.qemu
-	  pkgs.ansible
-	  pkgs.python313
+	  pkgs.postgresql
         ];
 
       # Configuration Homebrew via le module natif de nix-darwin
@@ -67,24 +63,27 @@
         # Vous n'avez PAS besoin de définir enableRosetta ici.
 
         brews = [
-	  "zellij"
-          "openssl"
-          "mas"
-          "rust"
-          "llvm"
-	  "htop"
-	  "bat"
-	  "fastfetch"
+                "zellij"
+                "openssl"
+                "mas"
+                "rust"
+                "llvm"
+                "htop"
+                "bat"
+                "fastfetch"
+                "uv"
+                "python@3.14"
+                "pipx"
         ];
         casks = [
-          "the-unarchiver"
-          "raycast"
-          "linearmouse"
-          "legcord"
-          "maccy"
-          "tradingview"
-          "ghostty"
-	  "db-browser-for-sqlite"
+                "the-unarchiver"
+                "raycast"
+                "linearmouse"
+                "legcord"
+                "maccy"
+                "tradingview"
+                "ghostty"
+                "db-browser-for-sqlite"
         ];
         onActivation.autoUpdate = true;
         onActivation.upgrade = true;
