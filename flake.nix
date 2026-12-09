@@ -34,36 +34,83 @@
         pkgs.postgresql
       ];
 
-      # Configuration Homebrew via le module natif de nix-darwin
+      # Homebrew géré par le flake : tout ce qui n'est pas déclaré ici est
+      # désinstallé (et ses données supprimées) à chaque `darwin-rebuild switch`.
       homebrew = {
         enable = true;
 
+        onActivation = {
+          cleanup = "zap";
+          autoUpdate = true;
+          upgrade = true;
+        };
+
         brews = [
-          "zellij"
-          "openssl"
-          "mas"
-          "rustup" # keg-only, ajouté au PATH plus bas
-          "llvm"
+          # Shell
+          "starship"
+          "zoxide"
+          "eza"
           "bat"
+          "zsh-autosuggestions"
+          "zsh-completions"
+          "zsh-history-substring-search"
+          "zsh-syntax-highlighting"
+
+          # Outils CLI
+          "arttime"
           "fastfetch"
-          "uv" # remplace pipx : `uv tool install <outil>`
+          "gh"
+          "gnupg"
+          "htop"
+          "mas"
+          "mole"
+          "rtk"
+          "zellij"
+
+          # Dev
+          "colima"
+          "llvm"
+          "maven"
+          "node"
+          "openssl"
+          "rustup" # keg-only, ajouté au PATH plus bas
           "python@3.14"
+          "uv" # remplace pipx : `uv tool install <outil>`
+
+          # IA
+          "hf"
+          "mlx-lm"
+
+          # Réseau
+          "cloudflared"
+          "openconnect"
+
+          # Médias
+          "ffmpeg"
+          "flac"
+          "yt-dlp"
         ];
+
+        # Installées en cask plutôt que via Nix : chemin fixe dans /Applications,
+        # donc l'icône du Dock ne casse plus à chaque mise à jour.
         casks = [
-          "the-unarchiver"
-          "raycast"
-          "legcord"
-          "maccy"
-          "tradingview"
-          "ghostty"
-          "db-browser-for-sqlite"
+          "activitywatch"
           "anki"
-          # Installées en cask plutôt que via Nix : chemin fixe dans /Applications,
-          # donc l'icône du Dock ne casse plus à chaque mise à jour.
+          "db-browser-for-sqlite"
+          "espanso"
+          "ghostty"
+          "legcord"
+          "linearmouse"
+          "maccy"
+          "meld"
           "obsidian"
+          "raycast"
+          "thaw"
+          "the-unarchiver"
+          "tradingview"
+          "vorssaint"
+          "wezterm"
         ];
-        onActivation.autoUpdate = true;
-        onActivation.upgrade = true;
       };
 
       # rustup est keg-only dans Homebrew : on ajoute ses proxys (cargo, rustc...)
@@ -100,6 +147,13 @@
           "net.ankiweb.dtop".NSAppSleepDisabled = true;
           "net.ichi2.anki".NSAppSleepDisabled = true;
           "org.qt-project.Qt.QtWebEngineCore".NSAppSleepDisabled = true;
+
+          # Ne plus rouvrir les apps (ni leurs fenêtres) au redémarrage.
+          NSGlobalDomain.NSQuitAlwaysKeepsWindows = false;
+          "com.apple.loginwindow" = {
+            TALLogoutSavesState = false;
+            LoginwindowLaunchesRelaunchApps = false;
+          };
         };
       };
 
